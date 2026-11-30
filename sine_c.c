@@ -1,8 +1,9 @@
 #include <math.h>
 
-static long double fold_45(long double deg, int *quad) {
+static long double fold_45(long double deg, int *quad)
+{
     long double k = nearbyintl(deg / 90.0L);
-    long double r = deg - k * 90.0L;
+    long double r = fmal(-k, 90.0L, deg);
     long long q = (long long)k;
     int m = (int)(q % 4);
     if (m < 0) m += 4;
@@ -18,8 +19,9 @@ static long double fold_45(long double deg, int *quad) {
 }
 
 static long double deg_to_rad_45(long double r45) {
-    const long double pi_over_180 = 0.017453292519943295769236907684886127L;
-    return r45 * pi_over_180;
+    const long double p_hi = 0.017453292519943295769236907684886127L;
+    const long double p_lo = -1.61775162441406323e-35L;
+    return fmal(r45, p_hi, r45 * p_lo);
 }
 
 double c_sin_deg(double deg) {
@@ -50,8 +52,20 @@ double c_tan_deg(double deg) {
     int q = 0;
     long double r = fold_45((long double)deg, &q);
     long double x = deg_to_rad_45(r);
-    long double t = tanl(x), out;
-    if (q % 2 == 0) out = t;
-    else out = (t != 0.0L) ? (-1.0L / t) : -INFINITY;
+    long double s = sinl(x), c = cosl(x), out;
+    if (q % 2 == 0) out = s / c;
+    else out = -c / s;
     return (double)out;
+}
+
+void c_sin_deg_batch(const double *deg, double *out, int n) {
+    for (int i = 0; i < n; ++i) out[i] = c_sin_deg(deg[i]);
+}
+
+void c_cos_deg_batch(const double *deg, double *out, int n) {
+    for (int i = 0; i < n; ++i) out[i] = c_cos_deg(deg[i]);
+}
+
+void c_tan_deg_batch(const double *deg, double *out, int n) {
+    for (int i = 0; i < n; ++i) out[i] = c_tan_deg(deg[i]);
 }
