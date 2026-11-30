@@ -35,3 +35,14 @@ Degree-native `sin_deg`, `cos_deg`, and `tan_deg` functions in Python using `flo
 from Sine_engine import sin_deg, cos_deg, tan_deg
 
 print(sin_deg(0.0), cos_deg(90.0), tan_deg(45.0))
+
+## Benchmark Results (`bench_all.py`)
+
+| Function | Speed (`calls/s`) | Max Error | Max ULP |
+| --- | ---: | ---: | ---: |
+| `py_sin` | 351,347 | 8.604e-16 | 4618.00 |
+| `py_cos` | 342,475 | 9.021e-16 | 15013.00 |
+| `py_tan` | 158,187 | 3.008e-10 | 4617.00 |
+| `c_sin` | 310,837 | 2.331e-14 | 4618.00 |
+| `c_cos` | 260,402 | 5.673e-14 | 15012.00 |
+| `c_tan` | 199,619 | 3.008e-10 | 4618.00 |
