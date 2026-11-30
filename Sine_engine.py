@@ -72,9 +72,13 @@ def cos_deg(deg: float) -> float:
 
 def tan_deg(deg: float) -> float:
     r = deg % 360.0
+    if r < 0.0:
+        r += 360.0
     if r >= 180.0:
         r -= 180.0
-    if r > 90.0:
+    neg = r > 90.0
+    if neg:
         r = 180.0 - r
     c = cos_deg(r)
-    return sin_deg(r) / c if c != 0.0 else math.copysign(math.inf, sin_deg(r))
+    val = sin_deg(r) / c if c != 0.0 else math.copysign(math.inf, sin_deg(r))
+    return -val if neg else val
