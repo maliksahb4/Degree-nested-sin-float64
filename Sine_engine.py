@@ -12,8 +12,9 @@ _C7 = -_PI_OVER_180 ** 7 / 5040.0
 
 
 def _eval_core_0_to_90(x: float) -> float:
-    x2 = x * x
-    return x * (_PI_OVER_180 + x2 * (_C3 + x2 * (_C5 + x2 * _C7)))
+    r = x * _PI_OVER_180
+    r2 = r * r
+    return r * (1.0 + r2 * (-1.0/6.0 + r2 * (1.0/120.0 + r2 * (-1.0/5040.0 + r2 * (1.0/362880.0 + r2 * (-1.0/39916800.0 + r2 * (1.0/6227020800.0 - r2 / 1307674368000.0)))))))
 
 
 def _reduce_360(deg: float) -> float:
