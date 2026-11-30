@@ -1,3 +1,13 @@
+from decimal import Decimal, getcontext
+getcontext().prec = 50
+_D360 = Decimal(360)
+_D180 = Decimal(180)
+_D90 = Decimal(90)
+_DPI = Decimal("3.14159265358979323846264338327950288419716939937510")
+def _reduce_deg(deg: float) -> float:
+    r = float(Decimal(str(deg)) % _D360)
+    return r
+
 import math
 
 ALPHA = 0.5707963267948967
