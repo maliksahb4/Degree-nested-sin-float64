@@ -1,3 +1,13 @@
+
+import ctypes, os
+_LIB=None
+_so=os.path.join(os.path.dirname(__file__),"libsine.so")
+if os.path.exists(_so):
+ try:
+  _LIB=ctypes.CDLL(_so)
+  [setattr(getattr(_LIB,f),"argtypes",[ctypes.c_double]) or setattr(getattr(_LIB,f),"restype",ctypes.c_double) for f in ("c_sin_deg","c_cos_deg","c_tan_deg")]
+ except OSError:
+  _LIB=None
 from decimal import Decimal, getcontext
 getcontext().prec = 50
 _D360 = Decimal(360)
