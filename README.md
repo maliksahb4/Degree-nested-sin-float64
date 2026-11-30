@@ -46,3 +46,7 @@ print(sin_deg(0.0), cos_deg(90.0), tan_deg(45.0))
 | `c_sin` | 310,837 | 2.331e-14 | 4618.00 |
 | `c_cos` | 260,402 | 5.673e-14 | 15012.00 |
 | `c_tan` | 199,619 | 3.008e-10 | 4618.00 |
+
+### Speed Test
+
+Run `python3 bench_all.py` to measure throughput (`ops/s`) across Python and C (`libsine.so`) functions.
