@@ -8,7 +8,7 @@ Degree-native `sin_deg`, `cos_deg`, and `tan_deg` functions in Python using `flo
 - **Core Evaluation (`_eval_core_0_to_90`)**: Evaluates nested polynomial terms for fast execution.
 
 ## Accuracy & Benchmarks
-- **Max error (`sin_deg` / `cos_deg`)**: `6.023e-12` across `20,000` sample angles (`float64` machine epsilon: `2.220e-16`)[span_1](start_span)[span_1](end_span).
+- **Max error (`sin_deg` / `cos_deg`)**: `8.604e-16 (py) / 2.331e-14 (c)` across `20,000` sample angles (`float64` machine epsilon: `2.220e-16`)[span_1](start_span)[span_1](end_span).
 - **Throughput**: ~`0.06s` benchmark window across `20,000` evaluated angles.
 
 ## Quick Example
@@ -27,7 +27,7 @@ Degree-native `sin_deg`, `cos_deg`, and `tan_deg` functions in Python using `flo
 - **Core Evaluation (`_eval_core_0_to_90`)**: Evaluates nested polynomial terms for fast execution.
 
 ## Accuracy & Benchmarks
-- **Max error (`sin_deg` / `cos_deg`)**: `6.023e-12` across `20,000` sample angles (`float64` machine epsilon: `2.220e-16`)[span_1](start_span)[span_1](end_span).
+- **Max error (`sin_deg` / `cos_deg`)**: `8.604e-16 (py) / 2.331e-14 (c)` across `20,000` sample angles (`float64` machine epsilon: `2.220e-16`)[span_1](start_span)[span_1](end_span).
 - **Throughput**: ~`0.06s` benchmark window across `20,000` evaluated angles.
 
 ## Quick Example
