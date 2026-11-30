@@ -5,3 +5,6 @@ fit_coeffs_old.py
 Sine_engine.py.bak
 Sine_engine_v1.py
 fit_coeffs_old.py
+*.so
+__pycache__/
+*.py[cod]
