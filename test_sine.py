@@ -1,5 +1,5 @@
 import math
-from sine_engine import sin_deg
+from Sine_engine import sin_deg
 
 
 def main() -> None:
