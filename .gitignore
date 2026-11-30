@@ -1,0 +1,4 @@
+libsine.so
+*.so
+__pycache__/
+*.pyc
